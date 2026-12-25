@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyEval · Inspect a Python result</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#1e292b;font:17px/1.55 system-ui}
+main{max-width:870px;margin:auto;padding:5vh 5%}header,footer,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header,footer{border-block:1px solid #bdc7be;padding:15px 0}header strong{font:700 20px monospace}h1{font:normal clamp(38px,6vw,60px)/1.07 Georgia;max-width:15em;margin-bottom:16px}
+p{max-width:60ch}a{color:#145c52}select{padding:10px;border:1px solid #75827f;background:white;font:inherit;max-width:100%}
+.controls{margin-top:30px}pre{padding:18px;color:#c0f4e5;background:#173536;overflow:auto;font:16px/1.65 monospace}
+article{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:12px;border-top:1px solid #bdc7be;padding:16px 0;overflow-wrap:anywhere}
+small{display:block;font:13px/2 system-ui;color:#495c59}label{cursor:pointer}input{accent-color:#146255;width:17px;height:17px}
+#score{font:bold 23px Georgia}.pass{color:#16614f}.fail{color:#a43717}footer{margin-top:32px;font-size:14px}
+@media(max-width:570px){article{grid-template-columns:1fr 1fr}pre{font-size:14px}}
+</style>
+<main><header><strong>PyEval</strong><a href="https://github.com/ankushsingh21123-blip/pyeval">Python source ↗</a></header>
+<h1>Which string reversal passes?</h1>
+<p>Compare three Python functions on the same four inputs. Start with the last function and see what happens to a single letter.</p>
+<div class="controls"><select id="example" aria-label="Python function" disabled><option value="2">03 · Swap the ends</option><option value="1">02 · Return the input</option><option value="0">01 · Reverse with a slice</option></select>
+<label><input id="filter" type="checkbox"> Failures only</label></div>
+<pre id="code">Loading example…</pre><p id="score" role="status"></p><section id="rows" aria-label="Test cases"></section>
+<footer>Recorded results. This page runs no Python.<a href="results.json">View results as JSON</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), select=el('example'),filter=el('filter');
+async function load(){
+ try{
+ const response=await fetch('results.json');if(!response.ok)throw Error();
+ const data=await response.json();
+ function draw(){
+  const row=data[Number(select.value)];el('code').textContent=row.code;
+  const cases=row.cases.filter(c=>!filter.checked||c.verdict!=='pass');
+  el('score').textContent=row.passed+' of '+row.total+' passed'+(cases.length?'':' · No failures');
+  el('rows').replaceChildren();
+  for(const c of cases){
+    const line=document.createElement('article');
+    for(const [label,value] of [['Input',JSON.stringify(c.args[0])],['Expected',JSON.stringify(c.expected)],['Returned',c.got===null?'—':JSON.stringify(c.got)],['Result',c.verdict.replace('_',' ')]]){
+      const cell=document.createElement('div'),heading=document.createElement('small');heading.textContent=label;
+      cell.append(heading,value);if(label==='Result')cell.className=c.verdict==='pass'?'pass':'fail';line.append(cell);
+    }
+    el('rows').append(line);
+  }
+ }
+ select.disabled=false;select.onchange=filter.onchange=draw;draw()
+ }catch{el('code').textContent='Could not read results. Reload to retry.'}
+}
+load()
+</script></html>

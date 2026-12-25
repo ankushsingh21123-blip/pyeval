@@ -1,0 +1,5 @@
+[
+  {"task_id":"reverse","code":"def reverse(s):\n    return s[::-1]"},
+  {"task_id":"reverse","code":"def reverse(s):\n    return s"},
+  {"task_id":"reverse","code":"def reverse(s):\n    return s[-1] + s[1:-1][::-1] + s[0]"}
+]

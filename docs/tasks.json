@@ -1,0 +1,1 @@
+[{"id":"reverse","entrypoint":"reverse","tests":[{"args":["notes"],"expected":"seton"},{"args":[""],"expected":""},{"args":["x"],"expected":"x"},{"args":["aba"],"expected":"aba"}]}]

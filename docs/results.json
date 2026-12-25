@@ -1,0 +1,139 @@
+[
+  {
+    "task_id": "reverse",
+    "passed": 4,
+    "total": 4,
+    "failure_modes": [],
+    "quality_flags": [
+      "no_docstring"
+    ],
+    "cases": [
+      {
+        "args": [
+          "notes"
+        ],
+        "expected": "seton",
+        "verdict": "pass",
+        "got": "seton"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": "",
+        "verdict": "pass",
+        "got": ""
+      },
+      {
+        "args": [
+          "x"
+        ],
+        "expected": "x",
+        "verdict": "pass",
+        "got": "x"
+      },
+      {
+        "args": [
+          "aba"
+        ],
+        "expected": "aba",
+        "verdict": "pass",
+        "got": "aba"
+      }
+    ],
+    "code": "def reverse(s):\n    return s[::-1]"
+  },
+  {
+    "task_id": "reverse",
+    "passed": 3,
+    "total": 4,
+    "failure_modes": [
+      "wrong_answer"
+    ],
+    "quality_flags": [
+      "no_docstring"
+    ],
+    "cases": [
+      {
+        "args": [
+          "notes"
+        ],
+        "expected": "seton",
+        "verdict": "wrong_answer",
+        "got": "notes"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": "",
+        "verdict": "pass",
+        "got": ""
+      },
+      {
+        "args": [
+          "x"
+        ],
+        "expected": "x",
+        "verdict": "pass",
+        "got": "x"
+      },
+      {
+        "args": [
+          "aba"
+        ],
+        "expected": "aba",
+        "verdict": "pass",
+        "got": "aba"
+      }
+    ],
+    "code": "def reverse(s):\n    return s"
+  },
+  {
+    "task_id": "reverse",
+    "passed": 2,
+    "total": 4,
+    "failure_modes": [
+      "IndexError",
+      "wrong_answer"
+    ],
+    "quality_flags": [
+      "no_docstring"
+    ],
+    "cases": [
+      {
+        "args": [
+          "notes"
+        ],
+        "expected": "seton",
+        "verdict": "pass",
+        "got": "seton"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": "",
+        "verdict": "IndexError",
+        "got": null
+      },
+      {
+        "args": [
+          "x"
+        ],
+        "expected": "x",
+        "verdict": "wrong_answer",
+        "got": "xx"
+      },
+      {
+        "args": [
+          "aba"
+        ],
+        "expected": "aba",
+        "verdict": "pass",
+        "got": "aba"
+      }
+    ],
+    "code": "def reverse(s):\n    return s[-1] + s[1:-1][::-1] + s[0]"
+  }
+]
